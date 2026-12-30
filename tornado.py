@@ -4,7 +4,6 @@ from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LogisticRegression
 from sklearn.preprocessing import StandardScaler
 
-# Load the data
 df_2022 = pd.read_csv(r"C:\Users\antim\Downloads\2022_RR_Weather.csv")
 df_2023 = pd.read_csv(r"C:\Users\antim\Downloads\2023_RR_Weather.csv")
 df_2024 = pd.read_csv(r"C:\Users\antim\Downloads\2024_RR_Weather.csv")
@@ -30,11 +29,9 @@ for col in feature_columns:
 X = df_model[feature_columns]
 y = df_model['tornado']
 
-# Standardize features to avoid numerical issues
 scaler = StandardScaler()
 X_scaled = scaler.fit_transform(X)
 X_scaled = pd.DataFrame(X_scaled, columns=feature_columns)
-
 
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.1, random_state=42, stratify=None)
 
@@ -63,8 +60,6 @@ print("="*60)
 
 print("")
 print("Feature Importance:")
-#for feature, coef in zip(feature_columns, model.coef_):
-#    print(f"  {feature:6s}: {coef:8.4f}")
 
 print("")
 print("="*60)
@@ -80,7 +75,6 @@ new_weather = pd.DataFrame({
     'pres': [1010.0]
 })
 
-# Scale the input using the same scaler
 new_weather_scaled = scaler.transform(new_weather)
 
 tornado_probability = model.predict_proba(new_weather_scaled)[0, 1]
@@ -115,7 +109,6 @@ while True:
             'pres': [pres]
         })
 
-        # Scale the input
         user_weather_scaled = scaler.transform(user_weather)
 
         probability = model.predict_proba(user_weather_scaled)[0, 1]
@@ -133,9 +126,6 @@ while True:
         else:
             print("  Risk Level: High")
         print("")
-
-
-
 
     except KeyboardInterrupt:
         print("")
